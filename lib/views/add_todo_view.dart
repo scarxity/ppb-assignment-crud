@@ -1,15 +1,15 @@
 import 'package:assignment_crud/models/todo_database.dart';
 import 'package:flutter/material.dart';
 
-class AddTodoPage extends StatefulWidget {
+class AddTodoView extends StatefulWidget {
   final TodoDatabase database;
-  const AddTodoPage({super.key, required this.database});
+  const AddTodoView({super.key, required this.database});
 
   @override
-  State<AddTodoPage> createState() => _AddTodoPageState();
+  State<AddTodoView> createState() => _AddTodoViewState();
 }
 
-class _AddTodoPageState extends State<AddTodoPage> {
+class _AddTodoViewState extends State<AddTodoView> {
   late TextEditingController _titleController;
   late TextEditingController _descriptionController;
 
@@ -29,13 +29,16 @@ class _AddTodoPageState extends State<AddTodoPage> {
     _descriptionController.dispose();
     super.dispose();
   }
-  
-  bool get _isValid => 
-    _titleController.text.trim().isNotEmpty && 
-    _descriptionController.text.trim().isNotEmpty;
+
+  bool get _isValid =>
+      _titleController.text.trim().isNotEmpty &&
+      _descriptionController.text.trim().isNotEmpty;
 
   void _saveTodo() async {
-    await widget.database.addTodo(_titleController.text.trim(), _descriptionController.text.trim());
+    await widget.database.addTodo(
+      _titleController.text.trim(),
+      _descriptionController.text.trim(),
+    );
 
     if (mounted) {
       Navigator.pop(context);
